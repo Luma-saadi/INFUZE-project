@@ -546,7 +546,7 @@ project_fleet <- function(base_fleet, retirement_rates, fuel_shares,
     mutate(engine_size = engine_size,
            engine_size_liters = engine_size / 1000) %>%
     mutate(Fleet = ifelse(is.na(Fleet), 0, Fleet),
-           engine_size = ifelse(is.na(engine_size), 1.5, engine_size),
+           engine_size = ifelse(is.na(engine_size), 1500, engine_size),
            engine_size_liters = ifelse(is.na(engine_size_liters), 1.5, engine_size_liters),
            kerb_weight_kg = ifelse(is.na(kerb_weight_kg), NA_real_, kerb_weight_kg))
 
