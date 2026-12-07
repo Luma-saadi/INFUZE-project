@@ -4,9 +4,6 @@
 # Load join_final_complete.parquet; BEV origin by region; fill missing HEV dimensions;
 #   weight_model and growth_rates (T&E); survival curves and retirement rates (with the
 #   BEV/PHEV/HEV adjustments).
-#
-# Source: original analysis script, lines 1-2122, unchanged except for
-#   file paths (now data_dir / out_dir from 00_setup.R) and removal of rm(list = ls()).
 # Run after 00_setup.R and the previous scripts, in the SAME R session.
 # ============================================================================
 
