@@ -1,6 +1,3 @@
-
-
-```r
 # ============================================================================
 # 00_setup.R
 # ----------------------------------------------------------------------------
@@ -43,7 +40,8 @@ cat("\n\n########## FULL SCRIPT RUN STARTED:", format(run_start_time), "########
 
 base_dir  <- "C:/RWork/UK_Fleet_Model"        # <-- EDIT THIS
 data_dir  <- base_dir                          # <-- EDIT if inputs live elsewhere
-out_dir   <- file.path(base_dir, "outputs")
+out_dir   <- base_dir                          # outputs (.rds checkpoints, workbook, Fleet_Composition_Full.csv.gz)
+                                               # are written next to the inputs, as in the original analysis
 local_dir <- file.path(base_dir, "checkpoints")
 
 for (d in c(base_dir, out_dir, local_dir)) {
