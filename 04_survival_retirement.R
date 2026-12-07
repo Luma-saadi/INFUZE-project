@@ -12,7 +12,7 @@
 #             NAEI reference tables, comparison figures
 # ============================================================================
 
-rm(list = ls())
+
 gc()
 library(tidyverse)
 library(survival)
