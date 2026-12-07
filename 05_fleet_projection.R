@@ -16,7 +16,10 @@
 Forcast_fleet<- fread(file.path(data_dir, "your_forecast_core_trend_2024_2037.csv"))
 Forcast_fleet <-Forcast_fleet %>% select(Year,Annual_Growth_Rate,Total_Vehicles,Core_Model)
  # rename(Core_Model = Total_Vehicles) 
-Fuel_forecast <- fread(file.path(data_dir, "fuel_forecasts_updated.zip"))
+# fuel-share forecasts: the original zipped copy if present, otherwise the file written by 03
+ff_file <- file.path(data_dir, "fuel_forecasts_updated.zip")
+if (!file.exists(ff_file)) ff_file <- file.path(out_dir, "fuel_forecasts_updated.csv.gz")
+Fuel_forecast <- fread(ff_file)
 
 Fuel_forecast <- Fuel_forecast %>% 
   mutate(Fuel_percentage = Percentage / 100) %>%
