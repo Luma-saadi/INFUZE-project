@@ -3,6 +3,7 @@
 # ----------------------------------------------------------------------------
 # Inflow data and NATCOP targets, SMMT sales forecast, fuel shares (FENCE 3),
 #   project_fleet() and the baseline projection 2025-2037.
+# Run after 00_setup.R and the previous scripts, in the SAME R session.
 # ============================================================================
 
 #=====================================
