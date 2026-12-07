@@ -50,6 +50,65 @@ results$accounting      <- readRDS(file.path(out_dir, "accounting_baseline.rds")
 results$retired_by_fuel <- readRDS(file.path(out_dir, "retired_by_fuel_baseline.rds"))
 results$sales_by_fuel   <- readRDS(file.path(out_dir, "sales_by_fuel_baseline.rds"))
 
+#--------------------------------------------------------------
+# PATCH: car mileage matched to DfT NRTP 22 Core Scenario
+#   1. mileage per car (by fuel and age) held at its 2024 level
+#   2. each year scaled so total car traffic follows NRTP 22 Core growth
+#--------------------------------------------------------------
+nrtp_file               <- readRDS(file.path(out_dir, "nrtp22_core_car_index.csv"))
+freeze_year <- 2024
+
+# 1. hold mileage per car at its 2024 level (by fuel and age)
+ref_2024 <- fleet_all %>%
+  filter(Year == freeze_year, Fleet > 0) %>%
+  group_by(Fuel_Group, Vehicle_Age) %>%
+  summarise(M_ref = weighted.mean(Final_Mileage, Fleet, na.rm = TRUE), .groups = "drop")
+oldest_ref <- ref_2024 %>%                      # ages not seen in 2024: use the oldest 2024 age
+  group_by(Fuel_Group) %>% slice_max(Vehicle_Age, n = 1) %>%
+  select(Fuel_Group, M_old = M_ref)
+now_mean <- fleet_all %>%
+  filter(Fleet > 0) %>%
+  group_by(Year, Fuel_Group, Vehicle_Age) %>%
+  summarise(M_now = weighted.mean(Final_Mileage, Fleet, na.rm = TRUE), .groups = "drop")
+
+fleet_all <- fleet_all %>%
+  left_join(now_mean,   by = c("Year", "Fuel_Group", "Vehicle_Age")) %>%
+  left_join(ref_2024,   by = c("Fuel_Group", "Vehicle_Age")) %>%
+  left_join(oldest_ref, by = "Fuel_Group") %>%
+  mutate(M_ref    = coalesce(M_ref, M_old),
+         f_freeze = ifelse(Year > freeze_year & !is.na(M_now) & M_now > 0 & !is.na(M_ref),
+                           M_ref / M_now, 1),
+         Final_Mileage = Final_Mileage * f_freeze) %>%
+  select(-M_now, -M_ref, -M_old, -f_freeze)
+
+# 2. scale each year to NRTP 22 Core car traffic growth (2024 unchanged)
+nrtp  <- read_csv(nrtp_file, show_col_types = FALSE) %>% filter(Year >= 2025)
+g     <- (nrtp$index_2025[nrtp$Year == 2030] / nrtp$index_2025[nrtp$Year == 2025])^(1 / 5)
+pts   <- bind_rows(tibble(Year = 2024, index_2025 = 1 / g),   # 2024 from the 2025-30 growth rate
+                   nrtp %>% select(Year, index_2025))
+years <- sort(unique(fleet_all$Year))
+idx   <- approx(pts$Year, pts$index_2025, xout = years, rule = 2)$y
+idx   <- idx / idx[years == 2024]
+
+scale_tbl <- fleet_all %>%
+  group_by(Year) %>%
+  summarise(VM = sum(Fleet * Final_Mileage, na.rm = TRUE), .groups = "drop") %>%
+  mutate(Target = VM[Year == 2024] * idx[match(Year, years)],
+         f_nrtp = Target / VM)
+
+fleet_all <- fleet_all %>%
+  left_join(scale_tbl %>% select(Year, f_nrtp), by = "Year") %>%
+  mutate(Final_Mileage = round(Final_Mileage * f_nrtp, 1)) %>%
+  select(-f_nrtp)
+
+# Check: total car-km (billion) should be about 416 (2024), 445 (2030), 471 (2037)
+fleet_all %>%
+  group_by(Year) %>%
+  summarise(car_km_bn = sum(Fleet * Final_Mileage, na.rm = TRUE) * 1.609344 / 1e9,
+            km_per_car = car_km_bn * 1e9 / sum(Fleet)) %>%
+  filter(Year %in% c(2024, 2030, 2035, 2037)) %>%
+  print()
+
 # ============================================
 # Create workbook
 # ============================================
