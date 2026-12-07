@@ -2765,15 +2765,4 @@ join_final_complete_clean_BEV <- join_final_complete_clean %>%
 
 print(join_final_complete_clean_BEV)
 
-# ============================================================================
-# FENCE 3 — Save retirement, fuel shares, NATCOP, base fleet
-# ============================================================================
-saveRDS(retirement_avg,      file.path(out_dir, "retirement_avg.rds"))
-saveRDS(fleet_2024_complete, file.path(out_dir, "fleet_2024_complete.rds"))
-saveRDS(fleet_complete,      file.path(out_dir, "fleet_complete.rds"))
-saveRDS(fuel_shares_complete, file.path(out_dir, "fuel_shares_complete.rds"))
-saveRDS(weight_model,        file.path(out_dir, "weight_model.rds"))
-saveRDS(growth_rates,        file.path(out_dir, "growth_rates.rds"))
-saveRDS(bev_country_2024,    file.path(out_dir, "bev_country_2024.rds"))
 
-cat("\n=== FENCE 3: retirement/fuel/base objects saved ===\n")
