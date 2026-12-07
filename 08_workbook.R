@@ -12,7 +12,6 @@
 #             Fleet_Composition_Full.csv.gz
 # ============================================================================
 
-rm(list = ls())
 gc()
 
 library(tidyverse)
