@@ -1391,5 +1391,11 @@ saveRDS(engine_sales_distribution, file.path(out_dir, "engine_sales_distribution
 saveRDS(smmt_sales_forecast, file.path(out_dir, "smmt_sales_forecast.rds"))
 saveRDS(sales_by_fuel_smmt, file.path(out_dir, "sales_by_fuel_smmt.rds"))
 saveRDS(origin_by_fuel, file.path(out_dir, "origin_by_fuel.rds"))
-
+saveRDS(retirement_avg,      file.path(out_dir, "retirement_avg.rds"))
+saveRDS(fleet_2024_complete, file.path(out_dir, "fleet_2024_complete.rds"))
+saveRDS(fleet_complete,      file.path(out_dir, "fleet_complete.rds"))
+saveRDS(fuel_shares_complete, file.path(out_dir, "fuel_shares_complete.rds"))
+saveRDS(weight_model,        file.path(out_dir, "weight_model.rds"))
+saveRDS(growth_rates,        file.path(out_dir, "growth_rates.rds"))
+saveRDS(bev_country_2024,    file.path(out_dir, "bev_country_2024.rds"))
 cat("\n=== 05_scenarios.R complete ===\n")
