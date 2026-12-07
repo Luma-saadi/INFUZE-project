@@ -54,7 +54,14 @@ results$sales_by_fuel   <- readRDS(file.path(out_dir, "sales_by_fuel_baseline.rd
 #   1. mileage per car (by fuel and age) held at its 2024 level
 #   2. each year scaled so total car traffic follows NRTP 22 Core growth
 #--------------------------------------------------------------
-nrtp_file               <- readRDS(file.path(out_dir, "nrtp22_core_car_index.csv"))
+# DfT National Road Traffic Projections 2022, Core Scenario, car traffic
+# (England and Wales, billion vehicle miles), index 2025 = 1
+# https://www.gov.uk/government/publications/national-road-traffic-projections
+nrtp <- tibble(
+  Year      = c(2025, 2030, 2035, 2040, 2045, 2050, 2055, 2060),
+  car_bn_vm = c(250.117, 264.828, 276.560, 285.121, 290.714, 294.100, 296.007, 297.486)
+) %>% mutate(index_2025 = car_bn_vm / car_bn_vm[Year == 2025])
+
 freeze_year <- 2024
 
 # 1. hold mileage per car at its 2024 level (by fuel and age)
@@ -81,7 +88,6 @@ fleet_all <- fleet_all %>%
   select(-M_now, -M_ref, -M_old, -f_freeze)
 
 # 2. scale each year to NRTP 22 Core car traffic growth (2024 unchanged)
-nrtp  <- read_csv(nrtp_file, show_col_types = FALSE) %>% filter(Year >= 2025)
 g     <- (nrtp$index_2025[nrtp$Year == 2030] / nrtp$index_2025[nrtp$Year == 2025])^(1 / 5)
 pts   <- bind_rows(tibble(Year = 2024, index_2025 = 1 / g),   # 2024 from the 2025-30 growth rate
                    nrtp %>% select(Year, index_2025))
