@@ -765,7 +765,7 @@ class_size_table <- Vcar_classified %>%
 print("=== FLEET COUNTS WITH PERCENTILES BY FUEL TYPE ===")
 print(class_size_table)
 
-write_csv_zipped(Vcar_classified, "Vcar_classified.csv")
+write_csv_zipped(Vcar_classified, file.path(data_dir, "Vcar_classified.csv"))
 
 percentile_fleet_simple <- Vcar_classified %>%
   select(Fuel_Group, `2024`, engine_size_liters, p25, p50, p75, p90) %>%
