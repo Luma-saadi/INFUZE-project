@@ -73,7 +73,7 @@ The pipeline reads the following inputs (paths configured via `base_dir` in `00_
 
 - **`Mileage_CO2_data.csv`** — MOT-derived average annual mileage and CO₂ emissions by
   vehicle age, engine size band, and fuel type. Supplied via RAC Foundation.
- - - **DfT National Road Traffic Projections 2022 (NRTP 22), Core Scenario** — car traffic
+ - **DfT National Road Traffic Projections 2022 (NRTP 22), Core Scenario** — car traffic
   growth (England and Wales) used to project mileage 2025–2037. The values are written
   into `08_workbook.R`.
   <https://www.gov.uk/government/publications/national-road-traffic-projections>
