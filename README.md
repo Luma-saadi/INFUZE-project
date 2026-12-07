@@ -109,4 +109,7 @@ source("07_mileage_scenarios.R")
 source("08_workbook.R")        # requires openxlsx
 source("09_figures.R")  
 ```
-% % % % The authors would like to declare that The R code analysis was developed by the author, but DeepSeek and Claude were used as a coding assistant tools. All  code were validated and reviewed by the authors. 
+## Declaration of AI use
+Text was proofread by AI (Copilot and Grammarly), and Parts of the R code were written with the help of generative AI tools (Claude, Anthropic;
+DeepSeek), following the authors' specifications. All text, code and results were checked,
+validated and reviewed by the authors, who take full responsibility for this work.
