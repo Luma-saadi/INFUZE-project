@@ -83,12 +83,11 @@ The pipeline reads the following inputs (paths configured via `base_dir` in `00_
   for 2015–2024 comes from this file, calibrated to the DfT road traffic estimates
   (256.1 bn vehicle miles in 2024). Mileage for 2025–2037 follows the growth in the DfT
   National Road Traffic Projections 2022 Core Scenario (see above).
-
+- **`your_forecast_core_trend_2024_2037.csv`** — NATCOP core-trend fleet forecast 2024–2037.
 ### Intermediate files made by this project
 
 - **`join_final_complete.parquet`** — fleet stock by year, age, fuel, engine size and
   origin, written by `03_origin_analysis.R` and read by `04` and `11`.
-- **`your_forecast_core_trend_2024_2037.csv`** — NATCOP core-trend fleet forecast 2024–2037.
 - **`fuel_forecasts_updated.csv.gz`** — fuel-share forecasts for new sales 2025–2037,
   written by `03_origin_analysis.R` (an existing `fuel_forecasts_updated.zip` is used first).
 - **`DVLA_collapsed_v3.rds`** — mileage by fuel, year and age (with `Mileage_Source`),
