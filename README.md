@@ -16,16 +16,18 @@ budget.
 
 | File | Purpose |
 |------|---------|
-| `00_setup.R`                   | Environment, helper functions, `base_dir`, and shared constants |
-| `01_data_prep.R`               | Load and clean raw DVLA/DfT vehicle licensing data; BEV kerb-weight matching |
-| `02_fleet_classification.R`    | Engine-size classification by fuel type; fleet age distribution and cut-off |
-| `03_origin_analysis.R`         | Manufacturing-origin concordance, region mapping, fleet origin assignment |
-| `04_survival_retirement.R`     | Survival curves, retirement-rate estimation, and the four evidence-based adjustments |
-| `05_scenarios.R`               | NATCOP targets, fuel-share forecasts, and the four policy scenarios |
-| `06_emissions_model.R`         | Real-world-anchored emissions model with reconciliation checks |
-| `07_mileage_scenarios.R`       | VKT-conserving mileage reallocation scenarios |
-| `08_workbook.R`                | Excel workbook export of all key outputs |
-| `09_figures.R`                 | All figures used in the paper |
+| `00_setup.R`                        | Packages, helper functions, folders (`base_dir`, `data_dir`, `out_dir`) and shared constants |
+| `01_data_prep.R`                    | Load and clean raw DVLA/DfT vehicle licensing data; BEV kerb-weight matching |
+| `02_fleet_classification.R`         | Engine-size classification by fuel type; fleet age distribution and cut-off |
+| `03_origin_analysis.R`              | Vehicle dimensions, mileage integration and calibration to DfT road traffic estimates; writes `join_final_complete.parquet` |
+| `04_survival_retirement.R`          | BEV origin by region; missing-dimension imputation; kerb-weight model (`weight_model`) and T&E size growth (`growth_rates`); survival curves and retirement rates with the BEV/PHEV/HEV adjustments |
+| `05_fleet_projection.R`             | NATCOP fleet targets, SMMT sales forecast, fuel shares, `project_fleet()` and the baseline projection 2025–2037 |
+| `06_origin_projection.R`            | Manufacturing-origin scenarios (`origin_scenarios_year`), origin figures and tables, max-age sensitivity |
+| `07_fleet_all_mileage.R`            | 2024 base-fleet analysis, validation, fleet figures, mileage model and `fleet_all` with Region/Origin |
+| `08_policy_scenarios.R`             | The four policy scenarios (incl. fixed 2M sales) and combined scenario figures |
+| `09_emissions_car_sharing.R`        | Exhaust-emissions model vs the CCC target; car-sharing scenarios and sensitivity |
+| `10_tables_mileage_reallocation.R`  | Paper tables, age-disparity analysis, VKT-conserving mileage reallocation, CCC car allocation |
+| `11_workbook.R`                     | Mileage patches (BEV/HEV/PHEV, DfT NRTP 22 Core calibration), type-approval CO2, Excel workbook and `Fleet_Composition_Full.csv.gz` (input to the Python LCA); origin figures, sensitivity analysis and 2019→2024 back-test |
 
 ---
 
@@ -60,6 +62,11 @@ The pipeline reads the following inputs (paths configured via `base_dir` in `00_
 - **NAEI 2019 cumulative survival curve** — reference survival probabilities by vehicle
   age and fuel type. <https://naei.beis.gov.uk/>
 
+- **DfT National Road Traffic Projections 2022 (NRTP 22), Core Scenario** — growth in car
+  traffic (England and Wales) used to project car mileage for 2025–2037. The values are
+  written into `11_workbook.R`, so no file is needed.
+  <https://www.gov.uk/government/publications/national-road-traffic-projections>
+
 - **NTEM 8.0 Core / NATCOP** — National Trip End Model household car-ownership probability
   files for 2021, 2026, 2031, 2036, 2041, 2046. supplied via DfT (Roger Witte)
 
@@ -72,11 +79,17 @@ The pipeline reads the following inputs (paths configured via `base_dir` in `00_
   width, height, wheelbase) by Make / Model / Year, supplied via RAC Foundation.
 
 - **`Mileage_CO2_data.csv`** — MOT-derived average annual mileage and CO₂ emissions by
-  vehicle age, engine size band, and fuel type. Supplied via RAC Foundation.
- - **DfT National Road Traffic Projections 2022 (NRTP 22), Core Scenario** — car traffic
-  growth (England and Wales) used to project mileage 2025–2037. The values are written
-  into `08_workbook.R`.
-  <https://www.gov.uk/government/publications/national-road-traffic-projections>
+  vehicle age, engine size band, and fuel type. Supplied via RAC Foundation. Used for the
+  R mileage profile and type-approval CO2 only.
+
+### Intermediate files made by this project
+
+- **`join_final_complete.parquet`** — fleet stock by year, age, fuel, engine size and
+  origin, written by `03_origin_analysis.R` and read by `04` and `11`.
+- **`your_forecast_core_trend_2024_2037.csv`** — NATCOP core-trend fleet forecast 2024–2037.
+- **`fuel_forecasts_updated.zip`** — fuel-share forecasts for new sales.
+- **`DVLA_collapsed_v3.rds`** — mileage by fuel, year and age (with `Mileage_Source`),
+  written by the mileage step and read by `11_workbook.R`.
 
 ### Policy / reference inputs (embedded in code)
 
@@ -93,23 +106,32 @@ Full citations appear inline in the relevant scripts.
 ## Setup
 
 ```r
-# 1. Open 00_setup.R and set base_dir to the folder holding your data files
-#    and to which outputs will be written.
-# 2. Set data_dir if input data live in a different folder from outputs.
-# 3. Source scripts in numeric order:
+# 1. Open 00_setup.R and set base_dir to the folder holding your data files.
+#    Outputs (.rds checkpoints, workbook, Fleet_Composition_Full.csv.gz) are written
+#    to the same folder.
+# 2. Source the scripts in numeric order, in ONE R session (04-10 use objects
+#    created by the scripts before them):
 
 source("00_setup.R")
 source("01_data_prep.R")
 source("02_fleet_classification.R")
 source("03_origin_analysis.R")
 source("04_survival_retirement.R")
-source("05_scenarios.R")
-source("06_emissions_model.R")
-source("07_mileage_scenarios.R")
-source("08_workbook.R")        # requires openxlsx
-source("09_figures.R")  
+source("05_fleet_projection.R")
+source("06_origin_projection.R")
+source("07_fleet_all_mileage.R")
+source("08_policy_scenarios.R")
+source("09_emissions_car_sharing.R")
+source("10_tables_mileage_reallocation.R")
+source("11_workbook.R")        # requires openxlsx; can also be run on its own after 00_setup.R
 ```
+
+Expected check printed by `11_workbook.R` (total car-km): about 416 bn km (2024),
+445 bn km (2030) and 471 bn km (2037).
+
 ## Declaration of AI use
-Text was proofread by AI (Copilot and Grammarly), and Parts of the R code were written with the help of generative AI tools (Claude, Anthropic;
-DeepSeek), following the authors' specifications. All text, code and results were checked,
+
+Text was proofread with the help of AI tools (Copilot, Grammarly and Claude), and parts of
+the R code were written with the help of generative AI tools (Claude, Anthropic; DeepSeek),
+following the authors' specifications. All text, code and results were checked,
 validated and reviewed by the authors, who take full responsibility for this work.
