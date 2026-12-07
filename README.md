@@ -19,7 +19,7 @@ budget.
 | `00_setup.R`                        | Packages, helper functions, folders (`base_dir`, `data_dir`, `out_dir`) and shared constants |
 | `01_data_prep.R`                    | Load and clean raw DVLA/DfT vehicle licensing data; BEV kerb-weight matching |
 | `02_fleet_classification.R`         | Engine-size classification by fuel type; fleet age distribution and cut-off |
-| `03_origin_analysis.R`              | Vehicle dimensions, mileage integration and calibration to DfT road traffic estimates; writes `join_final_complete.parquet` |
+| `03_origin_analysis.R`              | Vehicle dimensions (`dimension_lookup.csv`); MOT mileage by fuel, year and age with the BEV/HEV/PHEV old-age fix (`DVLA_collapsed_v3.rds`), calibrated to DfT road traffic estimates 2015–2024; manufacturing origin; writes `join_final_complete.parquet`; fuel-share forecasts (`fuel_forecasts_updated.csv.gz`) |
 | `04_survival_retirement.R`          | BEV origin by region; missing-dimension imputation; kerb-weight model (`weight_model`) and T&E size growth (`growth_rates`); survival curves and retirement rates with the BEV/PHEV/HEV adjustments |
 | `05_fleet_projection.R`             | NATCOP fleet targets, SMMT sales forecast, fuel shares, `project_fleet()` and the baseline projection 2025–2037 |
 | `06_origin_projection.R`            | Manufacturing-origin scenarios (`origin_scenarios_year`), origin figures and tables, max-age sensitivity |
@@ -79,17 +79,20 @@ The pipeline reads the following inputs (paths configured via `base_dir` in `00_
   width, height, wheelbase) by Make / Model / Year, supplied via RAC Foundation.
 
 - **`Mileage_CO2_data.csv`** — MOT-derived average annual mileage and CO₂ emissions by
-  vehicle age, engine size band, and fuel type. Supplied via RAC Foundation. Used for the
-  R mileage profile and type-approval CO2 only.
+  vehicle age, engine size band, and fuel type, supplied via RAC Foundation. Car mileage
+  for 2015–2024 comes from this file, calibrated to the DfT road traffic estimates
+  (256.1 bn vehicle miles in 2024). Mileage for 2025–2037 follows the growth in the DfT
+  National Road Traffic Projections 2022 Core Scenario (see above).
 
 ### Intermediate files made by this project
 
 - **`join_final_complete.parquet`** — fleet stock by year, age, fuel, engine size and
   origin, written by `03_origin_analysis.R` and read by `04` and `11`.
 - **`your_forecast_core_trend_2024_2037.csv`** — NATCOP core-trend fleet forecast 2024–2037.
-- **`fuel_forecasts_updated.zip`** — fuel-share forecasts for new sales.
+- **`fuel_forecasts_updated.csv.gz`** — fuel-share forecasts for new sales 2025–2037,
+  written by `03_origin_analysis.R` (an existing `fuel_forecasts_updated.zip` is used first).
 - **`DVLA_collapsed_v3.rds`** — mileage by fuel, year and age (with `Mileage_Source`),
-  written by the mileage step and read by `11_workbook.R`.
+  written by `03_origin_analysis.R` and read by `11_workbook.R`.
 
 ### Policy / reference inputs (embedded in code)
 
