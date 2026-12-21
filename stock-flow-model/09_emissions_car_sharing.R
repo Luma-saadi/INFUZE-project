@@ -102,7 +102,7 @@
 # 
 # 
 # # # ============================================
-# # # CORRECTED EMISSIONS FACTORS — addressing Greg's review
+# # # CORRECTED EMISSIONS FACTORS
 # # # ============================================
 # # # Sources:
 # # #  - T&E (2025) "Smoke Screen: The Growing PHEV Emissions Scandal" — real-world
@@ -113,7 +113,7 @@
 # # #    the distinct benefit of non-plug-in hybrids is modest and not separately
 # # #    quantified in available EU fleet data
 # # #
-# # # APPROACH: keep Greg's original blended new-car target unchanged, then split
+# # # APPROACH: keep original blended new-car target unchanged, then split
 # # # it across fuel types using SMALL, literature-anchored relative differences.
 # # # Petrol/Diesel are scaled UP to compensate for any HEV/PHEV discount, so the
 # # # sales-weighted average always equals the original blended target — no
@@ -154,7 +154,7 @@
 # 
 # print(fuel_level_multiplier)
 # 
-# greg_ice_trajectory <- tibble(
+# ice_trajectory <- tibble(
 #   Year = 2027:2035,
 #   Target_blend = c(147, 145, 139, 130, 130, 130, 130, 130, 130)
 # )
@@ -175,7 +175,7 @@
 # 
 # 
 # fuel_trajectory_by_year <- purrr::map2_dfr(
-#   greg_ice_trajectory$Target_blend, greg_ice_trajectory$Year,
+#   ice_trajectory$Target_blend, ice_trajectory$Year,
 #   ~ reconcile_year(.x, .y, fuel_shares_complete)   # real object, not the extended duplicate
 # )
 # 
@@ -183,7 +183,7 @@
 # fuel_trajectory_by_year %>%
 #   left_join(fuel_shares_complete, by = c("Fuel_Group","Year")) %>%
 #   group_by(Year) %>% summarise(check = weighted.mean(CO2, sale_percentage)) %>%
-#   left_join(greg_ice_trajectory, by = "Year") %>%
+#   left_join(ice_trajectory, by = "Year") %>%
 #   mutate(diff = round(check - Target_blend, 4)) %>%
 #   print(n = Inf)
 # 
@@ -811,7 +811,7 @@
 #   `Non-zero emission fleet (2035)` = paste0(round(fossil_fleet_data$Fossil_Fleet / 1e6, 2), "M"),
 #   `Actual Emissions (MtCO₂)` = round(emissions_2035$Car_CO2_Mt, 1),
 #   `Current Avg g/km` = current_avg_gkm$Current_Avg_gkm,
-#   `Greg's New Car g/km` = c(130, 130, 130, 130),
+#   ` New Car g/km` = c(130, 130, 130, 130),
 #   `Required Avg g/km to Match Baseline` = required_gkm_data$Required_gkm,
 #   `Reduction Needed (g/km)` = required_gkm_data$Reduction_Needed,
 #   `% Reduction` = required_gkm_data$Reduction_Percent
@@ -1108,7 +1108,7 @@ HEV_REALWORLD_UPLIFT <- 1.15
 PHEV_REALWORLD_GKM <- 139
 
 # 3.2 Greg's ICE trajectory (new car targets)
-greg_ice_trajectory <- tibble(
+ice_trajectory <- tibble(
   Year = 2027:2035,
   Target_blend = c(147, 145, 139, 130, 130, 130, 130, 130, 130)
 )
@@ -1177,8 +1177,8 @@ reconcile_year <- function(target_blend, year, shares) {
 
 # Generate fuel trajectory by year
 fuel_trajectory_by_year <- purrr::map2_dfr(
-  greg_ice_trajectory$Target_blend, 
-  greg_ice_trajectory$Year,
+  ice_trajectory$Target_blend, 
+  ice_trajectory$Year,
   ~ reconcile_year(.x, .y, fuel_shares_complete)
 ) %>%
   group_by(Fuel_Group) %>%
@@ -1311,7 +1311,7 @@ fuel_trajectory_by_year %>%
   left_join(fuel_shares_complete, by = c("Fuel_Group", "Year")) %>%
   group_by(Year) %>%
   summarise(check = weighted.mean(CO2, sale_percentage), .groups = "drop") %>%
-  left_join(greg_ice_trajectory, by = "Year") %>%
+  left_join(ice_trajectory, by = "Year") %>%
   mutate(diff = round(check - Target_blend, 4)) %>%
   print(n = Inf)
 
