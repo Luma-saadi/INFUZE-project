@@ -1964,10 +1964,10 @@ print(real_mileage_by_age_size, n = Inf)
 # 
 # print(paper_emissions_table, n = Inf)
 # # ============================================
-# # SECTION 1: GREG'S ORIGINAL g/km VALUES
+# # SECTION 1: ORIGINAL g/km VALUES
 # # ============================================
 # # ============================================
-# # CORRECTED EMISSIONS FACTORS — addressing Greg's review
+# # CORRECTED EMISSIONS FACTORS 
 # # ============================================
 # # Sources:
 # #  - T&E (2025) "Smoke Screen: The Growing PHEV Emissions Scandal" — real-world
@@ -1978,7 +1978,7 @@ print(real_mileage_by_age_size, n = Inf)
 # #    the distinct benefit of non-plug-in hybrids is modest and not separately
 # #    quantified in available EU fleet data
 # #
-# # APPROACH: keep Greg's original blended new-car target unchanged, then split
+# # APPROACH: keep original blended new-car target unchanged, then split
 # # it across fuel types using SMALL, literature-anchored relative differences.
 # # Petrol/Diesel are scaled UP to compensate for any HEV/PHEV discount, so the
 # # sales-weighted average always equals the original blended target — no
@@ -2080,7 +2080,7 @@ print(real_mileage_by_age_size, n = Inf)
 # print(all_car_emissions)
 # ============================================================================
 # EMISSIONS MODEL — FULLY CORRECTED VERSION
-# Addresses Greg's review: PHEV real-world evidence, HEV real-world correction,
+# Add PHEV real-world evidence, HEV real-world correction,
 # fuel-shares reconciliation (no favourable bias), and a working size multiplier
 # # ============================================================================
 # library(dplyr); library(tidyr); library(zoo); library(ggplot2)
@@ -2097,7 +2097,7 @@ print(real_mileage_by_age_size, n = Inf)
 #   CCC_Surface_CO2_Mt = c(98, 92, 87, 81, 76, 69, 62, 55, 49, 43, 38, 32)
 # )
 # 
-# # Greg's original blended new-car target (unchanged) — used ONLY as the
+# # original blended new-car target (unchanged) — used ONLY as the
 # # reconciliation anchor for the 2030 endpoint below, not applied per-fuel directly
 # blended_target_2030 <- 130
 # 
