@@ -1,5 +1,5 @@
-# INFUZE-project
-R code for STOCK-Flow-Stock-Flow-Cohort-Model
+# Car fleet stock-flow model
+R code for the stock-flow cohort model of the GB car fleet
 # UK Vehicle Fleet Modelling Pipeline
 
 This repository contains the R pipeline used to build, project, and analyse the UK car fleet
