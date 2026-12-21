@@ -419,18 +419,17 @@ retired_by_fuel_summary <- results$retired_by_fuel %>%
 # # fleet_composition_40 <-fleet_comprehensive%>% filter(Vehicle_Age <=40)
 # # 
 # # # Export to CSV
-# # write.csv(fleet_comprehensive, 
-# #           "C:\\Users\\fzzb134\\OneDrive - University of Leeds\\Infuze\\R-programming-Infuze\\R-programming_Updated analysis\\New-updated_data\\Excell_files\\Fleet_Comprehensive_2025_2037.csv", 
+# # write.csv(fleet_comprehensive,xxx file location\\ Excell_files\\Fleet_Comprehensive_2025_2037.csv", 
 # #          row.names = FALSE)
 # # write.csv(fleet_composition_40, 
-# #           "C:\\Users\\fzzb134\\OneDrive - University of Leeds\\Infuze\\R-programming-Infuze\\R-programming_Updated analysis\\New-updated_data\\Excell_files\\Fleet_Comprehensive_2025_2037_40.csv", 
+# #           xxxfile location\\Excell_files\\Fleet_Comprehensive_2025_2037_40.csv", 
 # #           row.names = FALSE)
 # # 
 # # cat("\nFile exported successfully to: Fleet_Comprehensive_2025_2037.csv\n")
 # 
 # # Also export the accounting summary for reference
 # #write.csv(results$accounting, 
-# # "C:\\Users\\fzzb134\\OneDrive - University of Leeds\\Infuze\\R-programming-Infuze\\R-programming_Updated analysis\\New-updated_data\\Excell_files\\Fleet_Accounting_Summary.csv", 
+# # "xxx file location\\Excell_files\\Fleet_Accounting_Summary.csv", 
 # # row.names = FALSE)
 # 
 # cat("Accounting summary exported to: Fleet_Accounting_Summary.csv\n")
@@ -452,7 +451,7 @@ retired_by_fuel_summary <- results$retired_by_fuel %>%
 #     )
 #   
 #   write.csv(accounting_detailed, 
-#             "C:\\Users\\fzzb134\\OneDrive - University of Leeds\\Infuze\\R-programming-Infuze\\R-programming_Updated analysis\\New-updated_data\\Excell_files\\Fleet_Accounting_Detailed.csv", 
+#             "xxx file location\\Excell_files\\Fleet_Accounting_Detailed.csv", 
 #             row.names = FALSE)
 #   
 #   cat("Detailed accounting with forced retirements exported\n")
