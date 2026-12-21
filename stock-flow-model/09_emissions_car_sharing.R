@@ -192,7 +192,7 @@
 #   CCC_Surface_CO2_Mt = c(98, 92, 87, 81, 76, 69, 62, 55, 49, 43, 38, 32)
 # )
 # 
-# blended_target_2030 <- 130   # Greg's original blended new-car target — reconciliation anchor only
+# blended_target_2030 <- 130   #  original blended new-car target — reconciliation anchor only
 # 
 # relative_multiplier <- tribble(
 #   ~Fuel_Group, ~multiplier,
@@ -800,7 +800,7 @@
 #   mutate(
 #     Baseline_Target_Mt = baseline_2035_emission,
 #     Required_gkm = round((baseline_2035_emission * 1e12) / (Fossil_Fleet * annual_km), 0),
-#     Current_gkm_assumption = 130,  # Greg's assumption for NEW cars
+#     Current_gkm_assumption = 130,  # assumption for NEW cars
 #     Reduction_Needed = Current_gkm_assumption - Required_gkm,
 #     Reduction_Percent = round((1 - Required_gkm/130) * 100, 1)
 #   )
@@ -827,7 +827,7 @@
 # cat("EXPLANATION:\n")
 # cat("- 'Actual Emissions' = Total CO₂ from ALL non-zero emission vehicles (Petrol + Diesel + HEV + PHEV)\n")
 # cat("- 'Current Avg g/km' = Fleet average (all non-zero emission vehicles, old + new)\n")
-# cat("- 'Greg's New Car g/km' = Assumption for NEW non-zero emission vehicles only\n")
+# cat("- 'New Car g/km' = Assumption for NEW non-zero emission vehicles only\n")
 # cat("- 'Required Avg g/km' = What fleet average needs to be to match Baseline emissions\n")
 # cat(strrep("-", 80), "\n")
 # 
@@ -1107,7 +1107,7 @@ print(size_multiplier_from_data %>% filter(Fuel_Group != "BEV"), n = Inf)
 HEV_REALWORLD_UPLIFT <- 1.15
 PHEV_REALWORLD_GKM <- 139
 
-# 3.2 Greg's ICE trajectory (new car targets)
+# 3.2 ICE trajectory (new car targets)
 ice_trajectory <- tibble(
   Year = 2027:2035,
   Target_blend = c(147, 145, 139, 130, 130, 130, 130, 130, 130)
