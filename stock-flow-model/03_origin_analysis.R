@@ -2634,22 +2634,22 @@ coverage_2024 <- Stock_model %>%
 #print(coverage_2024)
 
 
-# Step 5: Validation against Greg's data
+# Step 5: Validation against CO2's data
 validation_data <- data.frame(
   Data_Year = c(2019, 2020, 2021, 2022, 2023, 2024),
-  Greg_CO2 = c(175.79, 174.69, 173.44, 172.43, 171.29, 170.13)
+  CO2 = c(175.79, 174.69, 173.44, 172.43, 171.29, 170.13)
 )
 
 co2_validation <- CO2_trend %>%
   filter(Data_Year >= 2019) %>%
   left_join(validation_data, by = "Data_Year") %>%
   mutate(
-    Difference = Avge_CO2 - Greg_CO2,
-    Pct_Difference = round(Difference / Greg_CO2 * 100, 1),
+    Difference = Avge_CO2 - CO2,
+    Pct_Difference = round(Difference / CO2 * 100, 1),
     Within_2pct = abs(Pct_Difference) <= 2
   )
 
-cat("\n=== CO2 VALIDATION vs GREG'S DATA ===\n")
+cat("\n=== CO2 VALIDATION vs CO2'S DATA ===\n")
 #print(co2_validation, width = Inf)
 
 
