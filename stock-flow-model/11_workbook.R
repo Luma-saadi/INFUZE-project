@@ -2024,7 +2024,7 @@ print(real_mileage_by_age_size, n = Inf)
 #   g_per_km = c(paper_emissions_table$Avg_CO2_gkm, 150,150, 147, 145, 139, 130, 130, 130, 130, 130, 130, 130, 130)
 # )
 # 
-# cat("\n=== GREG'S NEW CAR g/km VALUES ===\n")
+# cat("\n=== NEW CAR g/km VALUES ===\n")
 # print(emissions_new_cars)
 # 
 # #Modest relative multipliers — deliberately smaller gaps than before
